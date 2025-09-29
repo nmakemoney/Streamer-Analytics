@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamer Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Font Awesome fallback icons */
+        .fas.fa-chart-line::before { content: "📈"; }
+        .fas.fa-users::before { content: "👥"; }
+        .fas.fa-eye::before { content: "👁"; }
+        .fas.fa-clock::before { content: "⏰"; }
+        .fas.fa-dollar-sign::before { content: "💰"; }
+        .fas.fa-gift::before { content: "🎁"; }
+        .fas.fa-star::before { content: "⭐"; }
+        .fas.fa-ad::before { content: "📺"; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Streamer Analytics</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#audience" class="nav-link">Audience</a>
+                <a href="#content" class="nav-link">Content</a>
+                <a href="#revenue" class="nav-link">Revenue</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="dashboard-header">
+            <h1>Welcome back, StreamerName!</h1>
+            <p class="last-updated">Last updated: <span id="last-updated"></span></p>
+        </header>
+
+        <section id="overview" class="dashboard-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Followers</h3>
+                        <p class="stat-number">12,543</p>
+                        <span class="stat-change positive">+245 this week</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Avg. Viewers</h3>
+                        <p class="stat-number">1,234</p>
+                        <span class="stat-change positive">+8.5% from last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Stream Hours</h3>
+                        <p class="stat-number">42.5h</p>
+                        <span class="stat-change neutral">This week</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Revenue</h3>
+                        <p class="stat-number">$1,847</p>
+                        <span class="stat-change positive">+12% this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-grid">
+                <div class="chart-container">
+                    <h3>Viewer Trends (Last 30 Days)</h3>
+                    <div class="simple-chart" id="viewerChart">
+                        <div class="chart-bars">
+                            <div class="chart-bar" style="height: 60%;" title="Jan 1: 850 viewers"></div>
+                            <div class="chart-bar" style="height: 70%;" title="Jan 8: 920 viewers"></div>
+                            <div class="chart-bar" style="height: 85%;" title="Jan 15: 1100 viewers"></div>
+                            <div class="chart-bar" style="height: 75%;" title="Jan 22: 980 viewers"></div>
+                            <div class="chart-bar" style="height: 95%;" title="Jan 29: 1250 viewers"></div>
+                            <div class="chart-bar" style="height: 90%;" title="Feb 5: 1180 viewers"></div>
+                            <div class="chart-bar" style="height: 100%;" title="Feb 12: 1234 viewers"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Jan 1</span>
+                            <span>Jan 8</span>
+                            <span>Jan 15</span>
+                            <span>Jan 22</span>
+                            <span>Jan 29</span>
+                            <span>Feb 5</span>
+                            <span>Feb 12</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Stream Performance</h3>
+                    <div class="performance-metrics">
+                        <div class="metric-item">
+                            <div class="metric-label">Excellent Streams</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill excellent" style="width: 45%;"></div>
+                                <span class="metric-value">45%</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Good Streams</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill good" style="width: 30%;"></div>
+                                <span class="metric-value">30%</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Average Streams</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill average" style="width: 20%;"></div>
+                                <span class="metric-value">20%</span>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Poor Streams</div>
+                            <div class="metric-bar">
+                                <div class="metric-fill poor" style="width: 5%;"></div>
+                                <span class="metric-value">5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="audience" class="dashboard-section">
+            <h2>Audience Analytics</h2>
+            <div class="chart-grid">
+                <div class="chart-container">
+                    <h3>Follower Growth</h3>
+                    <div class="simple-chart">
+                        <div class="chart-bars">
+                            <div class="chart-bar follower-bar" style="height: 75%;" title="Week 1: 180 followers"></div>
+                            <div class="chart-bar follower-bar" style="height: 90%;" title="Week 2: 220 followers"></div>
+                            <div class="chart-bar follower-bar" style="height: 80%;" title="Week 3: 195 followers"></div>
+                            <div class="chart-bar follower-bar" style="height: 100%;" title="Week 4: 245 followers"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Week 1</span>
+                            <span>Week 2</span>
+                            <span>Week 3</span>
+                            <span>Week 4</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Audience Demographics</h3>
+                    <div class="demographics-chart">
+                        <div class="demo-item">
+                            <span class="demo-age">18-24</span>
+                            <div class="demo-bar">
+                                <div class="demo-fill" style="width: 35%; background: #667eea;"></div>
+                                <span class="demo-percent">35%</span>
+                            </div>
+                        </div>
+                        <div class="demo-item">
+                            <span class="demo-age">25-34</span>
+                            <div class="demo-bar">
+                                <div class="demo-fill" style="width: 45%; background: #764ba2;"></div>
+                                <span class="demo-percent">45%</span>
+                            </div>
+                        </div>
+                        <div class="demo-item">
+                            <span class="demo-age">35-44</span>
+                            <div class="demo-bar">
+                                <div class="demo-fill" style="width: 15%; background: #ffa726;"></div>
+                                <span class="demo-percent">15%</span>
+                            </div>
+                        </div>
+                        <div class="demo-item">
+                            <span class="demo-age">45+</span>
+                            <div class="demo-bar">
+                                <div class="demo-fill" style="width: 5%; background: #ef5350;"></div>
+                                <span class="demo-percent">5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="audience-stats">
+                <div class="audience-card">
+                    <h4>Top Countries</h4>
+                    <div class="country-list">
+                        <div class="country-item">
+                            <span class="flag">🇺🇸</span>
+                            <span class="country">United States</span>
+                            <span class="percentage">45.2%</span>
+                        </div>
+                        <div class="country-item">
+                            <span class="flag">🇬🇧</span>
+                            <span class="country">United Kingdom</span>
+                            <span class="percentage">18.7%</span>
+                        </div>
+                        <div class="country-item">
+                            <span class="flag">🇨🇦</span>
+                            <span class="country">Canada</span>
+                            <span class="percentage">12.3%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="audience-card">
+                    <h4>Peak Hours</h4>
+                    <div class="time-slots">
+                        <div class="time-slot">
+                            <span class="time">6-8 PM EST</span>
+                            <span class="viewers">1,850 avg viewers</span>
+                        </div>
+                        <div class="time-slot">
+                            <span class="time">8-10 PM EST</span>
+                            <span class="viewers">2,100 avg viewers</span>
+                        </div>
+                        <div class="time-slot">
+                            <span class="time">10-12 PM EST</span>
+                            <span class="viewers">1,650 avg viewers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="content" class="dashboard-section">
+            <h2>Content Analytics</h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Top Performing Streams</h3>
+                    <div class="stream-list">
+                        <div class="stream-item">
+                            <div class="stream-info">
+                                <h4>Epic Boss Battle Stream</h4>
+                                <p>2 days ago • 3.5 hours</p>
+                            </div>
+                            <div class="stream-stats">
+                                <span class="viewers">2,847 peak viewers</span>
+                                <span class="engagement">94% engagement</span>
+                            </div>
+                        </div>
+                        <div class="stream-item">
+                            <div class="stream-info">
+                                <h4>Community Challenge Night</h4>
+                                <p>1 week ago • 4.2 hours</p>
+                            </div>
+                            <div class="stream-stats">
+                                <span class="viewers">2,134 peak viewers</span>
+                                <span class="engagement">87% engagement</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Game Performance</h3>
+                    <div class="game-performance">
+                        <div class="game-item">
+                            <span class="game-name">Game A</span>
+                            <div class="game-bar">
+                                <div class="game-fill" style="width: 100%; background: #667eea;"></div>
+                                <span class="game-viewers">1,450</span>
+                            </div>
+                        </div>
+                        <div class="game-item">
+                            <span class="game-name">Game B</span>
+                            <div class="game-bar">
+                                <div class="game-fill" style="width: 83%; background: #764ba2;"></div>
+                                <span class="game-viewers">1,200</span>
+                            </div>
+                        </div>
+                        <div class="game-item">
+                            <span class="game-name">Game C</span>
+                            <div class="game-bar">
+                                <div class="game-fill" style="width: 68%; background: #ffa726;"></div>
+                                <span class="game-viewers">980</span>
+                            </div>
+                        </div>
+                        <div class="game-item">
+                            <span class="game-name">Game D</span>
+                            <div class="game-bar">
+                                <div class="game-fill" style="width: 52%; background: #ef5350;"></div>
+                                <span class="game-viewers">750</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="revenue" class="dashboard-section">
+            <h2>Revenue Analytics</h2>
+            <div class="revenue-grid">
+                <div class="revenue-card">
+                    <h3>Revenue Breakdown</h3>
+                    <div class="revenue-chart">
+                        <div class="revenue-segment donations" style="height: 46%;" title="Donations: $847.23"></div>
+                        <div class="revenue-segment subscriptions" style="height: 38%;" title="Subscriptions: $692.50"></div>
+                        <div class="revenue-segment ads" style="height: 16%;" title="Ad Revenue: $307.84"></div>
+                    </div>
+                    <div class="revenue-legend">
+                        <div class="legend-item">
+                            <div class="legend-color donations"></div>
+                            <span>Donations (46%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color subscriptions"></div>
+                            <span>Subscriptions (38%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color ads"></div>
+                            <span>Ad Revenue (16%)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="revenue-details">
+                    <div class="revenue-item">
+                        <div class="revenue-source">
+                            <i class="fas fa-gift"></i>
+                            <span>Donations</span>
+                        </div>
+                        <div class="revenue-amount">$847.23</div>
+                    </div>
+                    <div class="revenue-item">
+                        <div class="revenue-source">
+                            <i class="fas fa-star"></i>
+                            <span>Subscriptions</span>
+                        </div>
+                        <div class="revenue-amount">$692.50</div>
+                    </div>
+                    <div class="revenue-item">
+                        <div class="revenue-source">
+                            <i class="fas fa-ad"></i>
+                            <span>Ad Revenue</span>
+                        </div>
+                        <div class="revenue-amount">$307.84</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
